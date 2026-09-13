@@ -1,0 +1,10 @@
+*
+!Dockerfile
+!package.json
+!package-lock.json
+!index.html
+!scripts/**
+!tests/**
+!content/**
+!static/**
+!deploy/nginx.conf
