@@ -28,6 +28,7 @@ export function parsePost(filename, source) {
 function page(title, description, body, prefix) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="${prefix}static/js/theme.js"></script>
 <title>${escape(title)} — Simon Yang</title><meta name="description" content="${escape(description)}">
 <link rel="icon" type="image/png" href="${prefix}static/img/simon-avatar.png">
 <link rel="stylesheet" href="${prefix}static/css/root.css"><link rel="stylesheet" href="${prefix}static/css/blog.css">
