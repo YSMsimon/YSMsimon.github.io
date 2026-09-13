@@ -1,0 +1,53 @@
+{
+  "name": "Shimeng (Simon) Yang",
+  "email": "simonyang6869@gmail.com",
+  "phone": "+1 437 438 8662",
+  "github": "https://github.com/YSMsimon",
+  "linkedin": "https://linkedin.com/in/simonyangprofile",
+  "education": [
+    {
+      "school": "University of Toronto",
+      "degree": "Bachelor of Science, Computer Science",
+      "expected": "May 2030"
+    }
+  ],
+  "skills": {
+    "languages": ["Python", "TypeScript", "JavaScript", "Swift"],
+    "frameworksAndTools": ["FastAPI", "Docker", "Kubernetes", "Google Cloud", "Git", "MCP", "React", "Next.js", "PostgreSQL"],
+    "concepts": ["LLM agents & function calling", "multi-agent orchestration", "prompt caching", "context compaction", "evaluation harnesses"]
+  },
+  "experience": [
+    {
+      "company": "Reah Inc",
+      "role": "AI Engineer Intern",
+      "location": "Remote",
+      "dates": "May 2026 - Present",
+      "summary": "Multi-agent financial copilot across Slack and Lark with specialized subagents, persistent memory, typed tool routing, safeguards, and live finance workflows."
+    },
+    {
+      "company": "Career Education Council",
+      "role": "Software Developer Co-op",
+      "program": "Develop the Future",
+      "dates": "Feb 2025 - Jun 2025",
+      "summary": "Built FindIt, an iOS real-time object-recognition app, and integrated DeepSeek API for an in-app assistant."
+    }
+  ],
+  "projects": [
+    {
+      "name": "Deep-Copilot",
+      "url": "https://github.com/deep-copilot/DeepCopilot",
+      "summary": "Open-source AI coding agent for VS Code with 4,000+ downloads and 300+ active users."
+    },
+    {
+      "name": "Warden",
+      "url": "https://github.com/YSMsimon/Warden",
+      "summary": "Multi-agent CLI assistant with provider routing, history compaction, user profiling, skills, and a WeChat ACP bridge."
+    },
+    {
+      "name": "MyDex",
+      "url": "https://mydex-seven.vercel.app",
+      "summary": "Uniswap V2-inspired decentralized exchange interface with MetaMask, swaps, and liquidity provisioning."
+    }
+  ],
+  "canonicalResumePdf": "/static/files/Simon_Yang_Resume.pdf"
+}

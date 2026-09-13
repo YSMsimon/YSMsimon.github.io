@@ -1,0 +1,86 @@
+# Simon's personal site
+
+## 本地预览
+
+```sh
+npm ci
+npm run build
+npm run preview
+```
+
+打开 http://localhost:8009/，博客在 `/blog/`。编辑后重新运行构建并刷新。
+`dist/` 是完整静态站点。本项目使用 Google Cloud Run，主页和博客由同一服务提供。
+
+## 自动发布
+
+源码位于私有仓库 `YSMsimon/YSMsimon.github.io`。推送到 `main` 会触发 GitHub Actions，通过短期身份凭证提交 Cloud Build，测试通过后更新现有 Cloud Run 服务。
+其他分支不会发布。也可在 GitHub Actions 页面手动运行 `Deploy personal site`。
+构建使用提交 SHA 标记镜像和服务，部署串行执行；失败详情见 Actions 日志与 Cloud Build。
+无需配置 Google Cloud 私钥或 GitHub Secrets。认证仅接受这个仓库的 `main` 分支。
+
+```sh
+git add content/posts/
+git commit -m "Publish a new post"
+git push origin main
+```
+
+文章的 `draft: false` 才会公开。私有仓库不影响网站访客访问。
+
+## 写文章
+
+在 `content/posts/` 新建 `my-first-post.md`。文件名使用小写英文字母、数字和连字符，生成地址 `/blog/my-first-post/`。
+
+```yaml
+---
+title: "文章标题"
+date: "2026-09-13"
+summary: "一句话摘要。"
+draft: true
+---
+```
+
+在元数据后写 Markdown 正文，完成后将 `draft` 改成 `false` 再构建。
+所有元数据必填；日期使用带引号的真实 `YYYY-MM-DD` 日期。
+草稿不会生成页面或出现在列表。日期仅用于排序，不自动定时发布。
+
+支持标题、列表、引用、链接、图片、围栏代码块和表格；原始 HTML 不执行。
+图片放在 `static/img/`，正文使用 `![说明](../../static/img/文件名.png)`。
+文章互链使用 `[标题](../other-post/)`。不要提交私密草稿到公开仓库，草稿隐藏只作用于构建产物。
+
+```sh
+npm test
+```
+
+## Google Cloud Run 部署
+
+项目：`glaz-506303`；区域：`us-central1`；独立服务：`simon-personal-site`。
+镜像仓库和所需 API 已初始化。下面的命令仅更新个人网站：
+
+```sh
+npm ci
+npm test
+SITE_TAG=$(date -u +%Y%m%dT%H%M%SZ)
+SITE_IMAGE="us-central1-docker.pkg.dev/glaz-506303/simon-personal-site/site:$SITE_TAG"
+gcloud builds submit --project=glaz-506303 --tag="$SITE_IMAGE" .
+gcloud run deploy simon-personal-site --project=glaz-506303 --region=us-central1 --image="$SITE_IMAGE" --port=8080 --allow-unauthenticated --ingress=all --cpu=1 --memory=512Mi --min=0 --max=2 --cpu-throttling --service-account=simon-site-runtime@glaz-506303.iam.gserviceaccount.com
+gcloud run services describe simon-personal-site --project=glaz-506303 --region=us-central1 --format='value(status.url)'
+```
+
+构建容器运行测试并生成静态文件；运行容器只包含 Nginx 和 `dist/`，不包含文章源文件或开发依赖。
+HTML 使用 `no-cache` 重新验证；静态资源缓存 5 分钟。修改文章后重新部署，草稿不输出。
+服务可缩容到零，构建、镜像存储和网络等费用仍适用。当前没有自定义域名或负载均衡器。
+
+### 检查日志与回滚
+
+```sh
+gcloud run services logs read simon-personal-site --project=glaz-506303 --region=us-central1 --limit=50
+gcloud run revisions list --service=simon-personal-site --project=glaz-506303 --region=us-central1
+```
+
+后续版本出现问题时，将 `PREVIOUS_REVISION` 替换成列表中已验证的旧版本：
+
+```sh
+gcloud run services update-traffic simon-personal-site --project=glaz-506303 --region=us-central1 --to-revisions=PREVIOUS_REVISION=100
+```
+
+首次部署没有旧版本可回滚。购买域名后可在同一服务前配置 HTTPS 负载均衡器和证书；路径不变，相关费用另计。

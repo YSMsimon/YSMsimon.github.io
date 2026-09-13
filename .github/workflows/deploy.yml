@@ -1,0 +1,34 @@
+name: Deploy personal site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: personal-site-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/734275735425/locations/global/workloadIdentityPools/simon-site-github/providers/github
+          service_account: simon-site-ci@glaz-506303.iam.gserviceaccount.com
+          project_id: glaz-506303
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Build, test and deploy with Cloud Build
+        run: |
+          gcloud builds submit . --project=glaz-506303 --config=cloudbuild.yaml \
+            --gcs-source-staging-dir=gs://glaz-506303-simon-site-builds/source \
+            --substitutions=_COMMIT_SHA="$GITHUB_SHA" --quiet
+      - name: Check public pages
+        run: |
+          SITE_URL=$(gcloud run services describe simon-personal-site --project=glaz-506303 --region=us-central1 --format='value(status.url)')
+          curl --fail --retry 3 "$SITE_URL/" -o /dev/null
+          curl --fail --retry 3 "$SITE_URL/blog/" -o /dev/null
+          printf '### Website\n%s\n' "$SITE_URL" >> "$GITHUB_STEP_SUMMARY"
