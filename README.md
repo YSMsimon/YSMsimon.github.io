@@ -1,5 +1,10 @@
 # Simon's personal site
 
+线上主页：https://shimeng-dnx.pages.dev/  
+博客：https://shimeng-dnx.pages.dev/blog/
+
+Cloudflare Pages 项目名为 `shimeng`；平台分配的网址带 `-dnx` 后缀。
+
 ## 本地预览
 
 ```sh
