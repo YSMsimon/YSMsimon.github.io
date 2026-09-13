@@ -1,7 +1,5 @@
-name: Deploy personal site
+name: Deploy Cloud Run backup manually
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

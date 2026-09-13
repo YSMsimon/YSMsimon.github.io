@@ -9,14 +9,14 @@ npm run preview
 ```
 
 打开 http://localhost:8009/，博客在 `/blog/`。编辑后重新运行构建并刷新。
-`dist/` 是完整静态站点。本项目使用 Google Cloud Run，主页和博客由同一服务提供。
+`dist/` 是完整静态站点。本项目使用 Cloudflare Pages，主页和博客由同一个 Pages 项目提供。
 
 ## 自动发布
 
-源码位于私有仓库 `YSMsimon/YSMsimon.github.io`。推送到 `main` 会触发 GitHub Actions，通过短期身份凭证提交 Cloud Build，测试通过后更新现有 Cloud Run 服务。
-其他分支不会发布。也可在 GitHub Actions 页面手动运行 `Deploy personal site`。
-构建使用提交 SHA 标记镜像和服务，部署串行执行；失败详情见 Actions 日志与 Cloud Build。
-无需配置 Google Cloud 私钥或 GitHub Secrets。认证仅接受这个仓库的 `main` 分支。
+源码位于私有仓库 `YSMsimon/YSMsimon.github.io`。Cloudflare Pages 的 GitHub 集成监听 `main`，安装依赖后执行 `npm test && npm run build`，发布 `dist/`。
+生产分支为 `main`，其他分支可能生成 Pages 预览，但不会替换生产网站。构建和部署日志可在 Cloudflare Pages 控制台查看。
+GitHub 集成只授权这个仓库，无需配置 API 密钥。草稿不会出现在生成的网站中。
+原 Cloud Run 服务暂作备用，工作流 `Deploy Cloud Run backup manually` 仅手动运行；推送不再触发 Google Cloud 构建。
 
 ```sh
 git add content/posts/
