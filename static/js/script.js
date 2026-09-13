@@ -12,8 +12,6 @@ const SPONSOR_WALLET = "0xbf5676418fc5eb3a1bb0b8b9104d3b30d57419a6";
 const SPONSOR_USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 let sponsorWidgetLoading;
 let sponsorWidgetOpen = false;
-const CONTRIBUTION_WEEKS = 52;
-const CONTRIBUTION_DAYS = 7;
 
 document.addEventListener('contextmenu', function (event) {
     event.preventDefault();
@@ -181,11 +179,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var html = document.querySelector('html');
     var themeState = getCookie("themeState") || "Light";
-    initContributionSnake();
 
 
 
     function changeTheme(theme) {
+        document.getElementById('tanChiShe').src = './static/svg/github-contribution-grid-snake-' + theme + '.svg';
         html.dataset.theme = theme;
         setCookie("themeState", theme, 365);
         themeState = theme;
@@ -283,68 +281,6 @@ document.addEventListener('DOMContentLoaded', function () {
     
 });
 
-function initContributionSnake() {
-    var board = document.getElementById("contributionSnake");
-    if (!board) {
-        return;
-    }
-
-    var cells = [];
-    var snakePath = [
-        2, 9, 16, 23, 30, 37, 44, 51, 58, 65, 72, 79,
-        86, 93, 100, 107, 114, 121, 128, 135, 142, 149,
-        156, 163, 170, 177, 184, 191, 198, 205, 212, 219,
-        226, 233, 240, 247, 254, 261, 268, 275, 282, 289,
-        296, 303, 310, 317, 324, 331, 338, 345, 352
-    ];
-
-    for (var i = 0; i < CONTRIBUTION_WEEKS * CONTRIBUTION_DAYS; i++) {
-        var cell = document.createElement("span");
-        cell.className = "contribution-cell";
-
-        var column = Math.floor(i / CONTRIBUTION_DAYS);
-        var row = i % CONTRIBUTION_DAYS;
-        var active = (column + row) % 5 === 0 || (column > 3 && column < 13 && row > 2) || (column > 18 && column < 33 && row === 5) || (column > 44 && column < 50 && row > 1);
-        if (active) {
-            cell.classList.add("is-active");
-        }
-        if ((column + row) % 13 === 0) {
-            cell.classList.add("is-mid");
-        }
-
-        board.appendChild(cell);
-        cells.push(cell);
-    }
-
-    var head = 0;
-    window.setInterval(function () {
-        cells.forEach(function (cell) {
-            cell.classList.remove("snake-head", "snake-body", "snake-tail");
-        });
-
-        for (var offset = 0; offset < 5; offset++) {
-            var pathIndex = (head - offset + snakePath.length) % snakePath.length;
-            var cellIndex = snakePath[pathIndex];
-            if (!cells[cellIndex]) {
-                continue;
-            }
-            if (offset === 0) {
-                cells[cellIndex].classList.add("snake-head");
-            } else if (offset === 4) {
-                cells[cellIndex].classList.add("snake-tail");
-            } else {
-                cells[cellIndex].classList.add("snake-body");
-            }
-        }
-
-        var eatenIndex = snakePath[(head + 1) % snakePath.length];
-        if (cells[eatenIndex]) {
-            cells[eatenIndex].classList.add("is-active");
-        }
-
-        head = (head + 1) % snakePath.length;
-    }, 180);
-}
 
 
 
