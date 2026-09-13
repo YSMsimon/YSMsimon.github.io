@@ -48,6 +48,9 @@ export async function build({ sourceDir = root, outputDir = path.join(root, 'dis
   await cp(path.join(sourceDir, 'static'), path.join(outputDir, 'static'), { recursive: true });
   await cp(path.join(sourceDir, 'index.html'), path.join(outputDir, 'index.html'));
   await writeFile(path.join(outputDir, '.nojekyll'), '');
+  // A root 404 page prevents Pages from treating this multi-page site as an SPA.
+  await writeFile(path.join(outputDir, '404.html'), page('Page not found', 'This page does not exist.', '<h1>Page not found</h1><p><a href="/">Return to home</a></p>', '/'));
+  await writeFile(path.join(outputDir, '_headers'), '/*\n  Cache-Control: no-cache\n/static/*\n  Cache-Control: public, max-age=300\n');
   const listing = posts.length ? posts.map(post => `<article class="card"><time datetime="${post.date}">${post.date}</time><h2><a href="./${post.slug}/">${escape(post.title)}</a></h2><p>${escape(post.summary)}</p></article>`).join('\n') : '<section class="card empty"><h2>No posts yet.</h2><p>Build notes and research will appear here.</p></section>';
   await writeFile(path.join(outputDir, 'blog/index.html'), page('Blog', 'Build notes and research by Simon Yang.', `<h1>Build notes &amp; research</h1><div class="posts">${listing}</div>`, '../'));
   for (const post of posts) {

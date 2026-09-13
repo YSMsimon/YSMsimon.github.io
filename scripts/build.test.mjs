@@ -25,6 +25,8 @@ test('build sorts posts, excludes drafts, emits links and handles empty state', 
     const outputDir = path.join(tmp, 'dist');
     await writeFile(path.join(tmp, 'content/posts/draft.md'), source('2026-09-13', true));
     await build({ sourceDir: tmp, outputDir });
+    assert.match(await readFile(path.join(outputDir, '404.html'), 'utf8'), /Page not found/);
+    assert.match(await readFile(path.join(outputDir, '_headers'), 'utf8'), /Cache-Control: no-cache/);
     assert.match(await readFile(path.join(outputDir, 'blog/index.html'), 'utf8'), /No posts yet/);
     for (const [slug, date] of [['older', '2026-08-01'], ['newer', '2026-09-01']]) await writeFile(path.join(tmp, `content/posts/${slug}.md`), source(date));
     const posts = await build({ sourceDir: tmp, outputDir });
