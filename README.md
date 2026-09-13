@@ -31,6 +31,11 @@ git push origin main
 
 文章的 `draft: false` 才会公开。私有仓库不影响网站访客访问。
 
+## GitHub 贡献动画
+
+使用与 Troy 相同的 `Platane/snk/svg-only@v3`，数据来自 `YSMsimon` 的 GitHub 贡献日历。GitHub Actions 每天 06:17 UTC 生成浅色和深色 SVG，提交到 `static/svg/`，由 Cloudflare Pages 自动发布；也可手动运行 `Update GitHub contribution snake`。
+网页通过本站加载 SVG，无需访问私有仓库或暴露 GitHub token。主题切换同步更换动画配色。它是每日快照，不是实时贡献统计。
+
 ## 写文章
 
 在 `content/posts/` 新建 `my-first-post.md`。文件名使用小写英文字母、数字和连字符，生成地址 `/blog/my-first-post/`。
