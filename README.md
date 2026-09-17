@@ -38,6 +38,23 @@ git push origin main
 
 ## 写文章
 
+### 双语文章与待确认预览
+
+第一篇保存在 `content/posts/fresh-oracle-price-en.md` 和 `fresh-oracle-price-zh.md`，两者已获作者授权发布，设为 `draft: false`。测试证据包位于 `static/downloads/`，仅含两份 JSON 和说明，不含实验源码。
+
+```sh
+npm run build:drafts
+npm run preview:drafts
+```
+
+本地预览：http://127.0.0.1:8010/blog/fresh-oracle-price-zh/ 。通过页首 English / 中文链接切换。`dist-preview/` 与部署用 `dist/` 分离；预览只包含带 `translation_key` 的草稿（旧示例模板不会显示），并带 noindex 标记。不要部署 `dist-preview/`；noindex 不是访问控制。服务器仅监听本机。
+
+中英版本用相同 `translation_key` 关联，分别设 `lang: en` / `lang: zh`。标签如 `tags: [DeFi, Oracles, Build Notes]`，系列用 `series: "DeFi Risk Lab"` 和 `series_order: 1`。标签名目前使用英文，作为两种语言共享的主题标识。缺失或未发布的译文不显示切换链接。正文不要重复一级标题，页面会从 title 生成。
+
+英文列表 `/blog/`，中文列表 `/blog/zh/`，标签页位于各自列表下的 `tags/<tag>/`。阅读时间按中英文文本量估算。系列目录自动收录同语言、同系列的已输出文章，后续增加文章不必改模板。
+
+后续新文章仍默认草稿；作者确认前不要改为 `draft: false` 或推送部署。英文版与中文版应一起审核。
+
 在 `content/posts/` 新建 `my-first-post.md`。文件名使用小写英文字母、数字和连字符，生成地址 `/blog/my-first-post/`。
 
 ```yaml

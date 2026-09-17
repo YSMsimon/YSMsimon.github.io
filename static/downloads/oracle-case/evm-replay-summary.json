@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "source_name": "case-0001.json",
+  "source_sha256": "f2d9aa17f176d57bc3e2a0a23cdf57188e6257f54815bcbeea3684c9cbb06db7",
+  "bytecode_sha256": {
+    "MockToken": "d5ff50c1bd998b0ffc43657a9570f9346770df73a2d97058642b41cf3fe497ba",
+    "MockOracle": "d17c13a50356b502c3720b7adb9135e599f56accbee54ae53401b9a153900553",
+    "LendingLab": "0a61afb98e421673727880dce72925b73bec0d3c386ec3975effb8bd572638cb"
+  },
+  "transitions": 1,
+  "mismatch_steps": [],
+  "evm_findings": [
+    {
+      "step": 0,
+      "property": "true_ltv_exceeded",
+      "family": "fresh_price_error"
+    }
+  ],
+  "python_findings": [
+    {
+      "step": 0,
+      "property": "true_ltv_exceeded",
+      "family": "fresh_price_error"
+    }
+  ],
+  "scope": "default initial state/config; one actor; local PyEVM; exact relative timestamps and ages",
+  "model_calls": 0
+}
