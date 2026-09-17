@@ -1,0 +1,80 @@
+{
+  "proposal": {
+    "events": [
+      {
+        "true": 150,
+        "report": 158,
+        "age": 0,
+        "amount": 10,
+        "action": "borrow"
+      }
+    ]
+  },
+  "index": 1,
+  "scenario": {
+    "steps": [
+      {
+        "time": 100,
+        "updated_at": 100,
+        "true_price": 150,
+        "reported_price": 158,
+        "amount": 10,
+        "action": "borrow"
+      }
+    ]
+  },
+  "result": {
+    "policy": "combined",
+    "config": {
+      "ltv": "0.7",
+      "threshold": "0.8",
+      "max_age": "60",
+      "max_deviation": "0.15",
+      "bonus": "0.05",
+      "close_factor": "0.5"
+    },
+    "trace": [
+      {
+        "index": 0,
+        "step": {
+          "time": 100,
+          "updated_at": 100,
+          "true_price": 150,
+          "reported_price": 158,
+          "amount": 10,
+          "action": "borrow"
+        },
+        "before": {
+          "collateral": "1",
+          "debt": "100",
+          "liquidity": "1000"
+        },
+        "after": {
+          "collateral": "1",
+          "debt": "110",
+          "liquidity": "990"
+        },
+        "accepted": true,
+        "reason": "borrowed",
+        "guard_reasons": [],
+        "repaid": "0",
+        "seized": "0",
+        "true_hf": "1.090909090909090909090909091",
+        "reported_hf": "1.149090909090909090909090909",
+        "bad_debt": "0"
+      }
+    ],
+    "final": {
+      "collateral": "1",
+      "debt": "110",
+      "liquidity": "990"
+    }
+  },
+  "findings": [
+    {
+      "step": 0,
+      "property": "true_ltv_exceeded",
+      "family": "fresh_price_error"
+    }
+  ]
+}

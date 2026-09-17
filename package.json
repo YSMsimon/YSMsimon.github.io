@@ -5,7 +5,9 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test",
-    "preview": "python3 -m http.server 8009 --directory dist"
+    "preview": "python3 -m http.server 8009 --directory dist",
+    "build:drafts": "node scripts/build.mjs --drafts",
+    "preview:drafts": "python3 -m http.server 8010 --bind 127.0.0.1 --directory dist-preview"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
