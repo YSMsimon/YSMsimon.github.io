@@ -48,6 +48,5 @@
       "url": "https://mydex-seven.vercel.app",
       "summary": "Uniswap V2-inspired decentralized exchange interface with MetaMask, swaps, and liquidity provisioning."
     }
-  ],
-  "canonicalResumePdf": "/static/files/Simon_Yang_Resume.pdf"
+  ]
 }
