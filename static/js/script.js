@@ -8,10 +8,6 @@ console.log('  %c /  ~ \\', 'color: #8B4513; font-size: 20px;');
 console.log('  %c/______\\', 'color: #8B4513; font-size: 20px;');
 
 const GITHUB_USERNAME = "YSMsimon";
-const SPONSOR_WALLET = "0xbf5676418fc5eb3a1bb0b8b9104d3b30d57419a6";
-const SPONSOR_USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
-let sponsorWidgetLoading;
-let sponsorWidgetOpen = false;
 
 document.addEventListener('contextmenu', function (event) {
     event.preventDefault();
@@ -53,71 +49,6 @@ function pop(imageURL) {
     }
     toggleClass(".tc-main", "active");
     toggleClass(".tc", "active");
-}
-
-function showSponsorAddress() {
-    window.prompt(
-        "Support Simon\nNetwork: Base\nToken: USDC\n\nSend only on Base. Copy the receiving address below:",
-        SPONSOR_WALLET
-    );
-}
-
-function loadSponsorWidget() {
-    if (window.DePayWidgets) return Promise.resolve(window.DePayWidgets);
-    if (sponsorWidgetLoading) return sponsorWidgetLoading;
-    sponsorWidgetLoading = new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        const fail = () => {
-            clearTimeout(timeout);
-            script.remove();
-            sponsorWidgetLoading = undefined;
-            reject(new Error('Unable to load the donation widget.'));
-        };
-        const timeout = setTimeout(fail, 15000);
-        script.src = './static/vendor/depay/widgets-13.0.45.js';
-        script.async = true;
-        script.onerror = fail;
-        script.onload = () => {
-            clearTimeout(timeout);
-            if (window.DePayWidgets) resolve(window.DePayWidgets);
-            else fail();
-        };
-        document.head.appendChild(script);
-    });
-    return sponsorWidgetLoading;
-}
-
-async function popWallet() {
-    if (sponsorWidgetOpen) return;
-    sponsorWidgetOpen = true;
-    const button = document.getElementById('sponsor-button');
-    const tip = button.querySelector('.iconTip');
-    button.setAttribute('aria-busy', 'true');
-    tip.textContent = 'Loading…';
-    const reset = () => {
-        sponsorWidgetOpen = false;
-        button.focus();
-    };
-    try {
-        const widgets = await loadSponsorWidget();
-        const mounted = await widgets.Payment({
-            title: 'Support Simon',
-            // Unmanaged open-source configuration: no integration, fee, fee2,
-            // or protocolFee. No DePay platform deduction is configured.
-            accept: [{ blockchain: 'base', token: SPONSOR_USDC_BASE, receiver: SPONSOR_WALLET }],
-            amount: { start: 5, min: 1, step: 1 },
-            currency: 'USD',
-            closed: reset,
-            style: { colors: { primary: '#245ccd', buttonText: '#ffffff' } }
-        });
-        if (!mounted) throw new Error('Unable to open the donation widget.');
-    } catch (error) {
-        reset();
-        showSponsorAddress();
-    } finally {
-        button.removeAttribute('aria-busy');
-        tip.textContent = 'Sponsor';
-    }
 }
 
 var tc = document.getElementsByClassName('tc');
