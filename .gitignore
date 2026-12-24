@@ -5,3 +5,7 @@ dist-preview/
 .env
 .env.*
 gha-creds-*.json
+
+# Unpublished drafts stay local (removed from history 2026-12-23)
+content/posts/example-building-a-small-agent.md
+content/posts/example-draft.md
